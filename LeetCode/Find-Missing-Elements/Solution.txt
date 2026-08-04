@@ -1,0 +1,17 @@
+1class Solution(object):
+2    def findMissingElements(self, nums):
+3        nums.sort()
+4        l=[]
+5        n=len(nums)
+6   
+7        for i in range(0,n-1):
+8            j=i+1
+9            if(nums[i]+1==nums[j]):
+10                continue
+11            else:
+12                miss=nums[i+1]
+13                for miss in range(nums[i]+1,nums[j]):
+14                    l.append(miss)
+15                
+16        return l
+17        
