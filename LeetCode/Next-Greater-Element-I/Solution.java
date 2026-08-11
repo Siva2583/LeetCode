@@ -10,12 +10,10 @@
 10            }
 11            s.push(nums2[i]);
 12        }
-13        while(!(s.isEmpty())){
-14            h.put(s.pop(),-1);
-15        }
-16        for(int i=0;i<res.length;i++){
-17            res[i]=h.get(nums1[i]);
-18        }
-19        return res;
-20    }
-21}
+13        
+14        for(int i=0;i<res.length;i++){
+15            res[i]=h.getOrDefault(nums1[i],-1);
+16        }
+17        return res;
+18    }
+19}
