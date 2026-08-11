@@ -1,33 +1,25 @@
 1class Solution {
 2    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
-3        int n1=nums1.length, n2=nums2.length;
-4        int[] resultArray = new int[n1+n2];
-5        int i=0, j=0, k=0;
-6        while(i < n1 && j < n2){
-7            if( nums1[i] < nums2[j])
-8                resultArray[k++] = nums1[i++];
-9             else
-10                resultArray[k++] = nums2[j++];
-11        }
-12
-13        while(i < n1)
-14            resultArray[k++] = nums1[i++];
-15
-16        while(j < n2)
-17            resultArray[k++] = nums2[j++];    
-18
-19        int arrLength = resultArray.length;
-20        double resultVal = 0.0;
-21
-22        if(arrLength == 1){
-23            return resultArray[0];
-24        }
+3        List<Integer> s = new ArrayList<>();
+4
+5        for (int num : nums1) {
+6            s.add(num);
+7        }
+8        for (int num : nums2) {
+9            s.add(num);
+10        }
+11
+12        Collections.sort(s);
+13        int total = s.size();
+14
+15        // If odd length, return middle
+16        if (total % 2 != 0) {
+17            return s.get(total / 2);
+18        }
+19        // If even, return average of two middles
+20        int mid1 = total / 2;
+21        int mid2 = mid1 - 1;
+22        return (s.get(mid1) + s.get(mid2)) / 2.0;
+23    }
+24}
 25
-26         if(arrLength%2 ==0){
-27             resultVal = (resultArray[arrLength/2] + resultArray[(arrLength/2)-1])/2d ;
-28             
-29         }else{
-30             resultVal = resultArray[arrLength/2];
-31         }
-32
-33        return resultVal;}}
