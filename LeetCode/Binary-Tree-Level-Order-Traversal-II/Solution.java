@@ -14,24 +14,28 @@
 14 * }
 15 */
 16class Solution {
-17    public List<List<Integer>> levelOrderBottom(TreeNode root) {
-18        List<List<Integer>> l=new ArrayList<>();
-19        Deque<TreeNode> q=new ArrayDeque<>();
-20        if(root==null) return l;
-21        q.add(root);
-22        while(q.size()>0){
-23            int len=q.size();
-24            List<Integer> t=new ArrayList<>();
-25            while(len-- >0){
-26                TreeNode val=q.poll();
-27                t.add(val.val);
-28                if(val.left !=null) q.offer(val.left);
-29                if(val.right !=null) q.offer(val.right);
-30            }
-31            l.add(t);
-32        }
-33        Collections.reverse(l);
-34        return l;
-35        
-36    }
-37}
+17    public List<List<Integer>> levelOrderBottom(TreeNode r) {
+18        List<List<Integer>> le=new ArrayList<>();
+19        Queue<TreeNode> q=new LinkedList<>();
+20        if (r == null) {
+21        return le;
+22}
+23        q.offer(r);
+24        while(!(q.isEmpty())){
+25            int len=q.size();
+26            List<Integer> l=new ArrayList<>();
+27            while(len-- >0){
+28                TreeNode curr=q.poll();
+29                l.add(curr.val);
+30                if(curr.left!=null) q.offer(curr.left);
+31                if(curr.right!=null) q.offer(curr.right);
+32
+33            }
+34            le.add(l);
+35
+36        }
+37        Collections.reverse(le);
+38        return le;
+39        
+40    }
+41}
