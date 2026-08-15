@@ -1,8 +1,11 @@
-1class Solution(object):
-2    def singleNumber(self, nums):
-3        count=Counter(nums)
-4        for i in range(len(nums)):
-5            if(count[nums[i]]>1):
-6                continue
-7            return nums[i]
-8        
+1class Solution {
+2    public int singleNumber(int[] nums) {
+3        int a=0,b=0;
+4        for(int num:nums){
+5            a=(a^num) & ~(b);
+6            b=(b^num)& ~a;
+7
+8        }
+9        return a;
+10    }
+11}
