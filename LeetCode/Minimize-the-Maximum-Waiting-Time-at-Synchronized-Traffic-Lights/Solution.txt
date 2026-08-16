@@ -1,0 +1,18 @@
+1class Solution {
+2    public int minPenalty(int p, int[] l, int[] arr) {
+3        int maxi=Integer.MIN_VALUE;
+4        for(int k:l){
+5            maxi=Math.max(maxi,k);
+6        
+7        }
+8        int r=0;
+9        for(int m:arr){
+10            int q=m%p;
+11            if(q>=maxi){
+12                r=Math.max(r,p-q);      
+13            }
+14        }
+15    return r;
+16        
+17    }
+18}
