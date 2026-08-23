@@ -1,0 +1,23 @@
+1class Solution {
+2    public List<List<Integer>> findDisappearedNumbers(int[] nums, int lower, int upper) {
+3        List<List<Integer>> l=new ArrayList<>();
+4        int lmax=lower;
+5        boolean[] b=new boolean[upper+1];
+6        for(int num:nums){
+7            if(num>=lower && num<=upper){
+8                b[num]=true;
+9            }
+10        }
+11        for(int i=lower;i<=upper;i++){
+12            if(!(b[i])){
+13            int k=i;
+14                while(i<=upper && !(b[i])){
+15                        i++;
+16                    
+17                }
+18                l.add(Arrays.asList(k,i-1));
+19            }
+20        }
+21        return l;
+22    }
+23}
