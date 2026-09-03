@@ -1,23 +1,40 @@
-1import java.util.PriorityQueue;
-2class Solution {
-3    public ListNode mergeKLists(ListNode[] lists) {
-4        if (lists == null || lists.length == 0) return null;
-5        PriorityQueue<ListNode> pq = new PriorityQueue<>((a, b) -> a.val - b.val);
-6        for (ListNode node : lists) {
-7            if (node != null) {
-8                pq.add(node);
-9            }
-10        }
-11        ListNode dummy = new ListNode(0);
-12        ListNode curr = dummy;
-13        while (!pq.isEmpty()) {
-14            ListNode node = pq.poll();
-15            curr.next = node;
-16            curr = curr.next;
-17            if (node.next != null) {
-18                pq.add(node.next);
-19            }
-20        }
-21        return dummy.next;
-22    }
-23}
+1/**
+2 * Definition for singly-linked list.
+3 * public class ListNode {
+4 *     int val;
+5 *     ListNode next;
+6 *     ListNode() {}
+7 *     ListNode(int val) { this.val = val; }
+8 *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+9 * }
+10 */
+11import java.util.PriorityQueue;
+12
+13class Solution {
+14    public ListNode mergeKLists(ListNode[] lists) {
+15        if (lists == null || lists.length == 0) return null;
+16
+17        PriorityQueue<ListNode> pq = new PriorityQueue<>((a, b) -> a.val - b.val);
+18
+19        for (ListNode node : lists) {
+20            if (node != null) {
+21                pq.add(node);
+22            }
+23        }
+24
+25        ListNode dummy = new ListNode(0);
+26        ListNode curr = dummy;
+27
+28        while (!pq.isEmpty()) {
+29            ListNode node = pq.poll();
+30            curr.next = node;
+31            curr = curr.next;
+32
+33            if (node.next != null) {
+34                pq.add(node.next);
+35            }
+36        }
+37
+38        return dummy.next;
+39    }
+40}
