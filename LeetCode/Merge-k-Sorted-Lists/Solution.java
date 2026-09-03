@@ -8,33 +8,26 @@
 8 *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
 9 * }
 10 */
-11import java.util.PriorityQueue;
-12
-13class Solution {
-14    public ListNode mergeKLists(ListNode[] lists) {
-15        if (lists == null || lists.length == 0) return null;
-16
-17        PriorityQueue<ListNode> pq = new PriorityQueue<>((a, b) -> a.val - b.val);
-18
-19        for (ListNode node : lists) {
-20            if (node != null) {
-21                pq.add(node);
-22            }
-23        }
-24
-25        ListNode dummy = new ListNode(0);
-26        ListNode curr = dummy;
-27
-28        while (!pq.isEmpty()) {
-29            ListNode node = pq.poll();
-30            curr.next = node;
-31            curr = curr.next;
-32
-33            if (node.next != null) {
-34                pq.add(node.next);
-35            }
-36        }
-37
-38        return dummy.next;
-39    }
-40}
+11class Solution {
+12    public ListNode mergeKLists(ListNode[] l) {
+13        if(l==null|| l.length==0) return null;
+14        PriorityQueue<ListNode> pq=new PriorityQueue<>((a,b)->a.val-b.val);
+15        for(ListNode n:l){
+16            if(n!=null) pq.offer(n);
+17        }
+18        ListNode res=new ListNode(0);
+19        ListNode curr=res;
+20        while(!(pq.isEmpty())){
+21            ListNode rem=pq.poll();
+22            curr.next=rem;
+23            curr=curr.next;
+24            if(rem.next!=null) pq.offer(rem.next);
+25
+26        }
+27        return res.next;
+28
+29
+30
+31        
+32    }
+33}
