@@ -1,21 +1,32 @@
-1class Solution {
-2    public boolean isBalanced(TreeNode root) {
-3        return dfsHeight(root) != -1;
-4    }
-5
-6    private int dfsHeight(TreeNode node) {
-7        if (node == null) return 0;
-8
-9        int leftHeight = dfsHeight(node.left);
-10        if (leftHeight == -1) return -1;
-11
-12        int rightHeight = dfsHeight(node.right);
-13        if (rightHeight == -1) return -1;
-14
-15        if (Math.abs(leftHeight - rightHeight) > 1) {
-16            return -1;
-17        }
-18
-19        return 1 + Math.max(leftHeight, rightHeight);
+1/**
+2 * Definition for a binary tree node.
+3 * public class TreeNode {
+4 *     int val;
+5 *     TreeNode left;
+6 *     TreeNode right;
+7 *     TreeNode() {}
+8 *     TreeNode(int val) { this.val = val; }
+9 *     TreeNode(int val, TreeNode left, TreeNode right) {
+10 *         this.val = val;
+11 *         this.left = left;
+12 *         this.right = right;
+13 *     }
+14 * }
+15 */
+16class Solution {
+17    public int geth(TreeNode r){
+18        if(r==null) return 0;
+19        return 1+Math.max(geth(r.left),geth(r.right));
 20    }
-21}
+21    public boolean isBalanced(TreeNode r) {
+22        if(r==null) return true;
+23        int lh=geth(r.left);
+24        int rh=geth(r.right);
+25        if(Math.abs(lh-rh)<=1){
+26            return isBalanced(r.left) && isBalanced(r.right);
+27        }
+28        return false;
+29
+30        
+31    }
+32}
