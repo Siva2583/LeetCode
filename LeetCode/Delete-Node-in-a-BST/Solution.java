@@ -14,25 +14,23 @@
 14 * }
 15 */
 16class Solution {
-17    public static TreeNode getMin(TreeNode n){
-18        while(n.left!=null){
-19            n=n.left;
-20        }return n;
-21    }
-22    public TreeNode deleteNode(TreeNode r, int key) {
-23        if(r==null) return null;
-24        if(key>r.val){
-25            r.right=deleteNode(r.right,key);
-26        }else if(r.val>key){
-27            r.left=deleteNode(r.left,key);
-28        }else{
+17    public TreeNode getmaxi(TreeNode r){
+18        while(r.right!=null) r=r.right;
+19        return r;
+20    }
+21    public TreeNode deleteNode(TreeNode r, int key) {
+22        if(r==null) return r;
+23        if(r.val<key){
+24            r.right=deleteNode(r.right,key);
+25        }else if(r.val>key){
+26            r.left=deleteNode(r.left,key);
+27        }else{
+28            if(r.right==null) return r.left;
 29            if(r.left==null) return r.right;
-30            else if(r.right==null) return r.left;
-31            TreeNode curr=getMin(r.right);
-32            r.val=curr.val;
-33            r.right=deleteNode(r.right,curr.val);
-34        }
-35        return r;
-36        
-37    }
-38}
+30            TreeNode curr=getmaxi(r.left);
+31            r.val=curr.val;
+32            r.left=deleteNode(r.left,curr.val);
+33        }
+34        return r;
+35    }
+36}
