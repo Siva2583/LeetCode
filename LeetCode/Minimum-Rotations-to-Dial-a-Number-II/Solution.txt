@@ -1,0 +1,15 @@
+1class Solution(object):
+2    def minRotations(self, n, s):
+3        v=n,s
+4        d=lambda a,b:min(abs(a-b),10-abs(a-b))
+5        ans=cur=d(0,int(s[0]))
+6        for a,b in zip(s,s[1:]):
+7            cur+=d(int(a),int(b))
+8        ans=cur
+9        for k in range(n):
+10            o=d(0,int(s[0])) if k==0 else d(int(s[k-1]),int(s[k]))
+11            n=d(0,int(s[-1])) if k==0 else d(int(s[k-1]),int(s[-1]))
+12            ans=min(ans,cur-o+n)
+13        return ans
+14        
+15        
