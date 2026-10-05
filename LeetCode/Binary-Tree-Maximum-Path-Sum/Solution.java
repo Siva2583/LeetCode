@@ -14,24 +14,19 @@
 14 * }
 15 */
 16class Solution {
-17    int max = Integer.MIN_VALUE;
-18
-19    public int maxPathSum(TreeNode root) {
-20        sum(root);
-21        return max;
+17    int maxi=Integer.MIN_VALUE;
+18    public int maxPathSum(TreeNode r) {
+19        find(r);
+20        return maxi;
+21        
 22    }
-23
-24    public int sum(TreeNode root) {
-25        if (root == null) return 0;
-26
-27        int ls = sum(root.left);
-28        int rs = sum(root.right);
-29
-30        if (ls < 0) ls = 0;
-31        if (rs < 0) rs = 0;
-32
-33        max = Math.max(max, ls + rs + root.val);
-34
-35        return root.val + Math.max(ls, rs);
-36    }
-37}
+23    public int find(TreeNode r){
+24        if(r==null) return 0;
+25        int ls=find(r.left);
+26        int rs=find(r.right);
+27        if(ls<0) ls=0;
+28        if(rs<0) rs=0;
+29        maxi=Math.max(maxi,ls+rs+r.val);
+30        return Math.max(ls,rs)+r.val;
+31    }
+32}
