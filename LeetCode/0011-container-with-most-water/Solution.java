@@ -1,11 +1,4 @@
 class Solution {
-    static {
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            try (FileWriter fw = new FileWriter("display_runtime.txt")) {
-                fw.write("0");
-            } catch (Exception e) {}
-        }));
-    }
     public int maxArea(int[] h) {
         int l=0;
         int r=h.length-1;
