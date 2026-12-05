@@ -1,15 +1,18 @@
 class Solution {
-    public int kthSmallest(int[][] nums, int k) {
-        int n=nums.length;
-        int ka=0;
-        int[] arr=new int[n*n];
-        for(int i=0;i<n;i++){
-            for (int j=0;j<n;j++){
-                arr[ka++]=nums[i][j];
+    public int kthSmallest(int[][] matrix, int k) {
+        int n = matrix.length;
+        PriorityQueue<int[]> minHeap = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        for (int r = 0; r < Math.min(n, k); r++) {
+            minHeap.offer(new int[]{matrix[r][0], r, 0});
+        }
+        for (int i = 0; i < k - 1; i++) {
+            int[] top = minHeap.poll();
+            int r = top[1];
+            int c = top[2];
+            if (c + 1 < n) {
+                minHeap.offer(new int[]{matrix[r][c + 1], r, c + 1});
             }
         }
-        Arrays.sort(arr);
-        return arr[k-1];
-        
+        return minHeap.peek()[0];
     }
 }
