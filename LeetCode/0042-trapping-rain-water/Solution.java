@@ -1,17 +1,22 @@
 class Solution {
     public int trap(int[] h) {
-        Stack<Integer> s=new Stack<>();
-        int res=0,n=h.length;
-        for(int i=0;i<n;i++){
-            while(!(s.isEmpty())&& h[i]>=h[s.peek()]){
-                int b=h[s.pop()];
-                if(s.isEmpty()) break;
-                int lb=Math.min(h[i],h[s.peek()])-b;
-                int w=i-s.peek()-1;
-                res+=w*lb;
+        int l=0,r=h.length-1;
+        int lmax=h[l],rmax=h[r];
+        int w=0;
+        while(l<r){
+            if(lmax<rmax){
+                l++;
+                lmax=Math.max(h[l],lmax);
+                w+=lmax-h[l];
+
             }
-            s.push(i);
+            else{
+                r--;
+                rmax=Math.max(h[r],rmax);
+                w+=rmax-h[r];
+
+            }
         }
-        return res;
+        return w;
     }
 }
