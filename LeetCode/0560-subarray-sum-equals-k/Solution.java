@@ -1,15 +1,17 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer,Integer> h=new HashMap<>();
-        h.put(0,1);
-        int sum=0,c=0;
-        for(int num:nums){
-            sum+=num;
-            if(h.containsKey(sum-k)){
-                c+=h.get(sum-k);
-            }
-            h.put(sum,h.getOrDefault(sum,0)+1);
+        int n=nums.length;
+        int[] pref=new int[n+1];
+        for(int i=0;i<n;i++){
+            pref[i+1]=pref[i]+nums[i];
         }
-        return c;
+        int cnt=0;
+        for(int a:pref){
+            if(h.containsKey(a-k)){
+                cnt+=h.get(a-k);
+            }
+            h.put(a,h.getOrDefault(a,0)+1);
+        }return cnt;
     }
 }
